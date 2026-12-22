@@ -1,0 +1,6 @@
+{
+  "file": "random_forest__smote.joblib",
+  "model_label": "Random Forest",
+  "approach_label": "SMOTE",
+  "quick_mode": false
+}

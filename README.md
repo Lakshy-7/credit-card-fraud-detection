@@ -74,7 +74,25 @@ Predict from a file: `python src/predict.py --input results/sample_transactions.
 The table below is filled automatically by a full training run.
 
 <!-- RESULTS:START -->
-_Not generated yet. Run `python src/train_models.py`._
+| Model | Approach | Recall | Precision | F1 | PR-AUC | ROC-AUC |
+|---|---|---|---|---|---|---|
+| Artificial Neural Network | Original (imbalanced) | 0.7789 | 0.9024 | 0.8362 | 0.8477 | 0.9687 |
+| Random Forest | Original (imbalanced) | 0.7684 | 0.9733 | 0.8588 | 0.8473 | 0.9741 |
+| Artificial Neural Network | SMOTE | 0.8316 | 0.7596 | 0.7940 | 0.8373 | 0.9549 |
+| Random Forest | SMOTE | 0.8000 | 0.6609 | 0.7238 | 0.8210 | 0.9858 |
+| K-Nearest Neighbors | Original (imbalanced) | 0.7579 | 0.9730 | 0.8521 | 0.8072 | 0.9209 |
+| Logistic Regression | Original (imbalanced) | 0.6211 | 0.8676 | 0.7239 | 0.7473 | 0.9693 |
+| Random Forest | Random Under-Sampling | 0.9053 | 0.0680 | 0.1265 | 0.7357 | 0.9790 |
+| Logistic Regression | SMOTE | 0.8947 | 0.0556 | 0.1047 | 0.7315 | 0.9631 |
+| Logistic Regression | Random Under-Sampling | 0.9158 | 0.0507 | 0.0961 | 0.6976 | 0.9635 |
+| Artificial Neural Network | Random Under-Sampling | 0.8737 | 0.0433 | 0.0826 | 0.6755 | 0.9681 |
+| K-Nearest Neighbors | SMOTE | 0.8421 | 0.5442 | 0.6612 | 0.6369 | 0.9312 |
+| Support Vector Machine | SMOTE | 0.8842 | 0.1165 | 0.2059 | 0.6057 | 0.9755 |
+| K-Nearest Neighbors | Random Under-Sampling | 0.9158 | 0.0687 | 0.1278 | 0.5453 | 0.9651 |
+| Support Vector Machine | Random Under-Sampling | 0.9263 | 0.0359 | 0.0691 | 0.5259 | 0.9747 |
+| Support Vector Machine | Original (imbalanced) | 0.0000 | 0.0000 | 0.0000 | 0.3031 | 0.9449 |
+
+Best model (chosen by validation PR-AUC): **Random Forest** with **SMOTE**.
 <!-- RESULTS:END -->
 
 ## Screenshots

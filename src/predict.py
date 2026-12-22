@@ -62,7 +62,8 @@ def main():
         frame = pd.read_csv(args.input)
         result = predict_transactions(pipeline, frame)
         result.to_csv(args.output, index=False)
-    except (DataError, OSError, pd.errors.ParserError, pd.errors.EmptyDataError) as error:
+    except (DataError, OSError, pd.errors.ParserError, pd.errors.EmptyDataError,
+            UnicodeDecodeError) as error:
         sys.exit(f"ERROR: {error}")
     print(f"Model: {info['model_label']} ({info['approach_label']})")
     print(result.head(20).to_string(index=False))

@@ -29,8 +29,17 @@ def validate_transactions(frame, require_target=True):
     non_numeric = [c for c in required if not pd.api.types.is_numeric_dtype(frame[c])]
     if non_numeric:
         raise DataError(f"These columns must be numeric: {', '.join(non_numeric)}")
-    if require_target and not set(frame[config.TARGET].dropna().unique()) <= {0, 1}:
-        raise DataError("The Class column may contain only 0 and 1.")
+    if require_target:
+        if frame[config.TARGET].isna().any():
+            raise DataError("The Class column cannot contain missing values.")
+        if not set(frame[config.TARGET].unique()) <= {0, 1}:
+            raise DataError("The Class column may contain only 0 and 1.")
+    non_finite = [
+        column for column in required
+        if np.isinf(frame[column].dropna().to_numpy()).any()
+    ]
+    if non_finite:
+        raise DataError(f"These columns must contain finite values: {', '.join(non_finite)}")
     return frame
 
 

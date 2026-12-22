@@ -1,0 +1,5 @@
+Rows: 284,807
+Columns: 31
+Fraud transactions: 492 (0.173%)
+Missing values: 0
+Duplicate rows: 1,081

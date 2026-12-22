@@ -1,0 +1,14 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+
+# Large or data-derived files: do not upload
+data/*.csv
+data/*.zip
+models/*.joblib
+models/*.json
+results/sample_transactions.csv
+results/predictions.csv

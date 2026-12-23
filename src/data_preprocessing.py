@@ -18,6 +18,48 @@ class DataError(Exception):
     """Raised when the dataset is missing or not in the expected format."""
 
 
+def _download_dataset(path):
+    """Download the original Kaggle CSV when the default local copy is missing."""
+    from kagglehub import dataset_download
+    from kagglehub.exceptions import (
+        BackendError,
+        CredentialError,
+        DataCorruptionError,
+        KaggleApiHTTPError,
+        KaggleEnvironmentError,
+        NotFoundError,
+        UnauthenticatedError,
+    )
+
+    try:
+        downloaded_path = Path(dataset_download(
+            config.KAGGLE_DATASET_ID,
+            path=path.name,
+            output_dir=str(path.parent),
+        ))
+    except (CredentialError, UnauthenticatedError) as error:
+        raise DataError(
+            "Kaggle authentication is required to download the dataset. "
+            "Set the KAGGLE_API_TOKEN environment variable using a token from "
+            "https://www.kaggle.com/settings/api."
+        ) from error
+    except (
+        BackendError,
+        DataCorruptionError,
+        KaggleApiHTTPError,
+        KaggleEnvironmentError,
+        NotFoundError,
+    ) as error:
+        raise DataError(
+            f"Could not download the Kaggle dataset. Check Kaggle access and "
+            f"the KAGGLE_API_TOKEN setting: {error}"
+        ) from error
+
+    if not downloaded_path.is_file():
+        raise DataError(f"Kaggle did not provide the expected file: {downloaded_path}")
+    return downloaded_path
+
+
 def validate_transactions(frame, require_target=True):
     """Check columns, types and values. Returns the frame if it is valid."""
     required = config.FEATURES + ([config.TARGET] if require_target else [])
@@ -47,12 +89,13 @@ def load_dataset(path=config.DATA_PATH):
     """Read creditcard.csv and validate it."""
     path = Path(path)
     if not path.is_file():
-        raise DataError(
-            f"Dataset not found: {path}\n"
-            f"1. Download it from {config.DATASET_URL}\n"
-            "2. Unzip it\n"
-            "3. Put creditcard.csv inside the 'data' folder"
-        )
+        if path == config.DATA_PATH:
+            path = _download_dataset(path)
+        else:
+            raise DataError(
+                f"Dataset not found: {path}\n"
+                f"Download it from {config.DATASET_URL} or provide a valid path."
+            )
     try:
         frame = pd.read_csv(path)
     except (pd.errors.ParserError, pd.errors.EmptyDataError, UnicodeDecodeError) as error:

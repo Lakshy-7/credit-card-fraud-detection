@@ -70,6 +70,13 @@ streamlit run app.py
 ```
 Predict from a file: `python src/predict.py --input results/sample_transactions.csv`
 
+### Render deployment
+Add `KAGGLE_API_TOKEN` as a secret environment variable in Render. Generate the token
+from [Kaggle API settings](https://www.kaggle.com/settings/api) on an account with access
+to the [dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud). If
+`data/creditcard.csv` is absent, the app downloads the original CSV from Kaggle at runtime;
+the CSV is not stored in GitHub.
+
 ## Results
 The table below is filled automatically by a full training run.
 

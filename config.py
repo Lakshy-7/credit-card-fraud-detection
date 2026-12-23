@@ -8,6 +8,7 @@ RESULTS_DIR = ROOT / "results"
 FIGURES_DIR = ROOT / "visualizations"
 README_PATH = ROOT / "README.md"
 DATASET_URL = "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud"
+KAGGLE_DATASET_ID = "mlg-ulb/creditcardfraud"
 
 TARGET = "Class"
 PCA_FEATURES = [f"V{i}" for i in range(1, 29)]

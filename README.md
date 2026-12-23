@@ -1,5 +1,6 @@
 # Credit Card Fraud Detection Using Machine Learning
 
+**Live Demo:** https://credit-card-fraud-detection-b5qq.onrender.com  
 **Developer:** Lakshy Choudhary · [GitHub](https://github.com/Lakshy-7) · [Portfolio](https://portfolio-app-iaoh.vercel.app/)
 **Domain:** Machine Learning / Cyber Security / Financial Fraud Detection
 
@@ -55,7 +56,7 @@ data/creditcard.csv -> data_preprocessing -> train_models -> models/
 ## Installation (Windows, Python 3.10 - 3.13)
 ```
 python -m venv venv
-venv\Scripts\activate
+venv\\Scripts\\activate
 pip install -r requirements.txt
 ```
 If PowerShell blocks activation, use the VS Code **Command Prompt** terminal instead.
